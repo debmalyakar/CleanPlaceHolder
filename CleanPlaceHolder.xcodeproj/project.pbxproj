@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DFC5F24E30D03B2D0030BF4C /* NetworkingKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC5F24D30D03B2D0030BF4C /* NetworkingKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DFE7F1E230C972C800DB21B5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,7 +33,25 @@
 		DFE7F1EB30C972C800DB21B5 /* CleanPlaceHolderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CleanPlaceHolderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DFC5F17E30D033230030BF4C /* Exceptions for "Packages" folder in "CleanPlaceHolder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				NetworkingKit,
+			);
+			target = DFE7F1D330C972C700DB21B5 /* CleanPlaceHolder */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		DFC5F17A30D032100030BF4C /* Packages */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DFC5F17E30D033230030BF4C /* Exceptions for "Packages" folder in "CleanPlaceHolder" target */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
 		DFE7F1D630C972C700DB21B5 /* CleanPlaceHolder */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CleanPlaceHolder;
@@ -52,6 +74,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DFC5F24E30D03B2D0030BF4C /* NetworkingKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,12 +95,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		DFC5F24C30D03B2D0030BF4C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		DFE7F1CB30C972C700DB21B5 = {
 			isa = PBXGroup;
 			children = (
+				DFC5F17A30D032100030BF4C /* Packages */,
 				DFE7F1D630C972C700DB21B5 /* CleanPlaceHolder */,
 				DFE7F1E430C972C800DB21B5 /* CleanPlaceHolderTests */,
 				DFE7F1EE30C972C800DB21B5 /* CleanPlaceHolderUITests */,
+				DFC5F24C30D03B2D0030BF4C /* Frameworks */,
 				DFE7F1D530C972C700DB21B5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -108,10 +140,12 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				DFC5F17A30D032100030BF4C /* Packages */,
 				DFE7F1D630C972C700DB21B5 /* CleanPlaceHolder */,
 			);
 			name = CleanPlaceHolder;
 			packageProductDependencies = (
+				DFC5F24D30D03B2D0030BF4C /* NetworkingKit */,
 			);
 			productName = CleanPlaceHolder;
 			productReference = DFE7F1D430C972C700DB21B5 /* CleanPlaceHolder.app */;
@@ -195,6 +229,9 @@
 			);
 			mainGroup = DFE7F1CB30C972C700DB21B5;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DFC5F24B30D03A990030BF4C /* XCLocalSwiftPackageReference "Packages/NetworkingKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DFE7F1D530C972C700DB21B5 /* Products */;
 			projectDirPath = "";
@@ -570,6 +607,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DFC5F24B30D03A990030BF4C /* XCLocalSwiftPackageReference "Packages/NetworkingKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NetworkingKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DFC5F24D30D03B2D0030BF4C /* NetworkingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetworkingKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DFE7F1CC30C972C700DB21B5 /* Project object */;
 }
