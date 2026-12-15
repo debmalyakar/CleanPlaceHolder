@@ -8,7 +8,6 @@ public enum NetworkError: Error, Equatable {
     case badResponse
     case decodingError
     case emptyData
-    case parseError
 }
 
 public protocol APIClient<T> {
@@ -32,18 +31,22 @@ extension APIClient {
         guard let url = urlComponent.url else {
             throw NetworkError.invalidURL
         }
-         let (data , response) = try await URLSession.shared.data(from : url)
+        let (data , response) = try await urlSession.data(from : url, delegate: nil)
         // Validate HTTP response status
         guard let httpResponse = response as? HTTPURLResponse,
               (200...299).contains(httpResponse.statusCode) else {
             throw NetworkError.badResponse
         }
         do {
-            let response : T = try  await decode(data: data)
+            let response : T = try await decode(data: data)
             return response
         }catch {
             throw NetworkError.decodingError
         }
+    }
+    
+    @concurrent func decode(data: Data) async throws -> T {
+        try JSONDecoder().decode(T.self, from: data)
     }
 
 }
