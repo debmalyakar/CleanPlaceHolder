@@ -53,32 +53,13 @@ jobs:
           xcodebuild -version
           xcodebuild -list -project "$PROJECT"
 
-      - name: Pick an available iPhone simulator
-        run: |
-          # Finds the newest installed iOS runtime and picks an iPhone on it, so the name never has to be hard-coded.
-          DEVICE_ID=$(xcrun simctl list devices available -j | ruby -rjson -e '
-            devices = JSON.parse(STDIN.read)["devices"]
-            ios = devices.keys.select { |k| k.include?("iOS") }
-                         .sort_by { |k| k.scan(/\d+/).map(&:to_i) }
-            ios.reverse_each do |runtime|
-              phone = devices[runtime].find { |d| d["name"].start_with?("iPhone") }
-              if phone then puts phone["udid"]; break end
-            end')
-          if [ -z "$DEVICE_ID" ]; then
-            echo "No iPhone simulator found. Available devices:"
-            xcrun simctl list devices available
-            exit 1
-          fi
-          echo "Using simulator $DEVICE_ID"
-          echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
-
       - name: Build and run unit tests
         # UI tests are skipped in CI: they are slow and flaky on shared runners. Run them locally in Xcode.
         run: |
           xcodebuild test \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
-            -destination "id=$DEVICE_ID" \
+            -destination "platform=iOS Simulator,OS=latest,name=iPhone 16" \
             -skip-testing:CleanPlaceHolderUITests \
             -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO
