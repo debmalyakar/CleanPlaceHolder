@@ -54,12 +54,13 @@ jobs:
           xcodebuild -list -project "$PROJECT"
 
       - name: Build and run unit tests
+        # Runs on macOS "Designed for iPad" destination — no simulator runtime needed on arm64 runners.
         # UI tests are skipped in CI: they are slow and flaky on shared runners. Run them locally in Xcode.
         run: |
           xcodebuild test \
             -project "$PROJECT" \
             -scheme "$SCHEME" \
-            -destination "platform=iOS Simulator,OS=latest,name=iPhone 16" \
+            -destination "platform=macOS,variant=Designed for iPad" \
             -skip-testing:CleanPlaceHolderUITests \
             -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO
