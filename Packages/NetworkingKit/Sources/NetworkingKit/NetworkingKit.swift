@@ -14,7 +14,7 @@ public protocol APIClient<T> {
     associatedtype T : Decodable
     var urlSession : URLSessionProtocol { get }
     func getResults(from urlComponent : URLComponents) async throws -> T
-    @concurrent func decode(data: Data) async throws -> T
+    nonisolated func decode(data: Data) async throws -> T
 }
 
 public protocol URLSessionProtocol {
@@ -45,7 +45,7 @@ extension APIClient {
         }
     }
     
-    @concurrent func decode(data: Data) async throws -> T {
+    nonisolated func decode(data: Data) async throws -> T {
         try JSONDecoder().decode(T.self, from: data)
     }
 
